@@ -1,0 +1,68 @@
+# Implementation Status
+
+Status: pre-release compiler `0.1.0.0`; semantic draft `0.4.0-draft` in the versioned vault.
+
+This page separates implemented behavior from design direction. “Implemented” means supported by
+the current compiler and exercised by repository tests or fixtures.
+
+## Compiler and tools
+
+| Area | Status |
+| --- | --- |
+| Unicode source model and lexer | Implemented |
+| Recovery-capable parser | Implemented |
+| Hygienic typed macro expansion | Implemented |
+| Name resolution and module graph | Implemented |
+| Type checking and local inference | Implemented |
+| Exhaustiveness/usefulness checks | Implemented |
+| Interpreter and program linking | Implemented |
+| REPL | Implemented |
+| Formatter | Implemented |
+| Documentation index/search/site | Implemented |
+| Language server and VS Code client | Implemented with the capability limits documented here |
+| Native/C/JVM/Wasm backend | Not implemented |
+| Package manifest, lockfile, or registry | Not implemented |
+
+## Language areas
+
+| Area | Status |
+| --- | --- |
+| Records, sums, aliases, tuples, generics | Implemented |
+| Traits, defaults, orphan rule, exact duplicate-head rejection | Implemented; general overlap detection absent |
+| `dynamic Trait` interpreter dispatch | Implemented |
+| `if let`, `let … else`, `while let`, exhaustive `match` | Implemented |
+| `Result`/`Option` postfix `?` | Implemented |
+| Numeric widths, checked/wrapping/saturating arithmetic | Implemented in checker/interpreter |
+| Exact `Decimal` | Implemented in checker/interpreter and `Std.Decimal` |
+| Cold async tasks and sequential structured-scope joins | Implemented in checker/interpreter; no scheduler or cancellation |
+| Compile-time functions and constants | Implemented under restricted evaluator capabilities |
+| Unsafe capability regions | Implemented at syntax/checking boundary |
+| Stable foreign declaration and C ABI syntax | Not implemented |
+| Full ownership/lifetime/drop proof and native conformance | Not complete |
+
+## Standard library
+
+The shipped library contains 32 Pudu source modules. It includes collections, numeric traits,
+exact decimals, parser combinators, JSON, HTTP data/message handling, URL, files/environment,
+processes, time, crypto, and deterministic random generation.
+
+Streaming file/network APIs, an HTTP transport/server, a database layer, package ecosystem, and
+multi-gigabyte input support are not implemented.
+
+## Performance boundary
+
+The interpreter is currently the dominant runtime cost. Data-structure work includes direct
+iteration for maps/sets and set membership/algebra improvements, but native predictable-performance
+claims remain future backend work. Timing and memory claims should be tied to committed benchmarks,
+not language positioning.
+
+## Compatibility
+
+Nothing is stable before 1.0 unless a release explicitly says otherwise. Public semantic changes
+are recorded in the repository ADRs and semantic revision ledger.
+
+## Related
+
+- [Reference Index](Reference-Index)
+- [Standard Library](Standard-Library)
+- [Repository semantic system](https://github.com/chrismichaelps/pudu-lang/blob/dev/wiki/architecture/SEMANTICS.md)
