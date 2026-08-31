@@ -68,9 +68,12 @@ puduci> :t "hello"
 
 Use `:?` for commands. See [CLI REPL And Documentation](CLI-REPL-And-Documentation).
 
+The [Worked Programs](Worked-Programs) appendix continues with complete modules for failure,
+patterns, sets, and task scopes.
+
 ## Related
 
 - [Language Surface](Language-Surface)
 - [Language Server And VS Code](Language-Server-And-VS-Code)
 - [Diagnostics And Formatting](Diagnostics-And-Formatting)
-
+- [Worked Programs](Worked-Programs)

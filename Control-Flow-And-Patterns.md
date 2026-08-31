@@ -41,9 +41,10 @@ The scrutinee is evaluated once. Arms are tested top-to-bottom. Guards run only 
 pattern success. Closed sums and booleans are checked for exhaustiveness; unreachable arms produce
 warnings. A guarded arm does not prove coverage.
 
-Patterns include wildcards, bindings, literals, tuples, arrays, records, variants, and
-alternatives. Match arms may also carry guards. Alternatives must bind the same names at the same
-types.
+Patterns include wildcards, bindings, literals, ranges, tuples, records, variants, and
+alternatives. Match arms may also carry guards. Binder-carrying alternatives are not usable
+correctly: repeated binders fail in resolution, while different binders violate the language rule
+and may pass checking. [Pattern Language](Pattern-Language) records the defect.
 
 ## Loops
 

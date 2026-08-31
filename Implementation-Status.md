@@ -30,7 +30,7 @@ the current compiler and exercised by repository tests or fixtures.
 | Records, sums, aliases, tuples, generics | Implemented |
 | Traits, defaults, orphan rule, exact duplicate-head rejection | Implemented; general overlap detection absent |
 | `dynamic Trait` interpreter dispatch | Implemented |
-| `if let`, `let … else`, `while let`, exhaustive `match` | Implemented |
+| `if let`, `let … else`, `while let`, exhaustive `match` | Implemented; binder-carrying pattern alternatives are defective |
 | `Result`/`Option` postfix `?` | Implemented |
 | Numeric widths, checked/wrapping/saturating arithmetic | Implemented in checker/interpreter |
 | Exact `Decimal` | Implemented in checker/interpreter and `Std.Decimal` |
@@ -39,6 +39,10 @@ the current compiler and exercised by repository tests or fixtures.
 | Unsafe capability regions | Implemented at syntax/checking boundary |
 | Stable foreign declaration and C ABI syntax | Not implemented |
 | Full ownership/lifetime/drop proof and native conformance | Not complete |
+
+Binder-free pattern alternatives execute. Binder-carrying alternatives are not usable correctly:
+the resolver rejects repeated binders but may admit different binders that leave the unchosen name
+undefined at run time. [Pattern Language](Pattern-Language) records the exact boundary.
 
 ## Standard library
 
@@ -65,4 +69,5 @@ are recorded in the repository ADRs and semantic revision ledger.
 
 - [Reference Index](Reference-Index)
 - [Standard Library](Standard-Library)
+- [Pattern Language](Pattern-Language)
 - [Repository semantic system](https://github.com/chrismichaelps/pudu-lang/blob/dev/wiki/architecture/SEMANTICS.md)

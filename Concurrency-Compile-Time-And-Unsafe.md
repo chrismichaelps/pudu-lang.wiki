@@ -1,5 +1,9 @@
 # Concurrency, Compile Time, And Unsafe
 
+This overview records how the three execution boundaries meet. Their complete rules now live in
+[Tasks And Scopes](Tasks-And-Scopes), [Compile-Time Evaluation](Compile-Time-Evaluation),
+[Typed Macros](Typed-Macros), and [References And Unsafe](References-And-Unsafe).
+
 ```pudu
 export async fn main() -> Result[Int, Str] {
   async with scope {
@@ -35,7 +39,7 @@ concurrency, cancellation, and `Send`/`Sync` enforcement remain future runtime/b
 
 ```pudu
 comptime fn square(value: Int) -> Int { value * value }
-const four = square(2)
+const FOUR = square(2)
 ```
 
 Compile-time work uses the ordinary evaluator with IO, environment, time, randomness, unsafe

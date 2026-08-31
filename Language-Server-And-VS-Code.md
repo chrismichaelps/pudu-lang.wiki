@@ -48,6 +48,8 @@ meaning remains in the compiler.
 
 Set `pudu.serverPath` when the current compiler is not on `PATH`. See
 [Getting Started](Getting-Started) for deterministic refresh and behavioral verification.
+The shared development version number is not sufficient evidence that the extension launched the
+latest binary; the real-session compatibility gate is the behavioral check.
 
 ## Compatibility gate
 
@@ -60,4 +62,3 @@ join, and must receive an empty diagnostic publication from the installed server
 - [Getting Started](Getting-Started)
 - [CLI REPL And Documentation](CLI-REPL-And-Documentation)
 - [Diagnostics And Formatting](Diagnostics-And-Formatting)
-

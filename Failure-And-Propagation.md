@@ -2,7 +2,7 @@
 
 ```pudu
 fn load(path: Str) -> Result[Str, Str] {
-  let text = readFile(path)?
+  let text = readFile(path) ?
   Ok(text)
 }
 ```
@@ -26,7 +26,7 @@ Operations that can fail recoverably return a carrier. Standard-library effects 
 
 ```pudu
 fn first(value: Option[Int]) -> Option[Int] {
-  let held = value?
+  let held = value ?
   Some(held)
 }
 ```

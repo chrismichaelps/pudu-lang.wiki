@@ -53,9 +53,14 @@ and lexical import ordering with the standard library first. Formatter output is
 The formatter works from the token stream and preserves the token sequence: it moves whitespace
 but does not rewrite program meaning. Lexically invalid input is returned unchanged.
 
+Macro calls expose one current style defect: the grammar writes `name!(argument)`, while the
+formatter inserts a space as `name !(argument)`. Both forms check, but the documented compact form
+does not pass `pudu fmt --check`. The macro example is therefore checked for syntax and excluded
+from the formatter-clean example set until the formatter and grammar agree.
+
 ## Related
 
 - [Control Flow And Patterns](Control-Flow-And-Patterns)
 - [Failure And Propagation](Failure-And-Propagation)
+- [Typed Macros](Typed-Macros)
 - [Language Server And VS Code](Language-Server-And-VS-Code)
-

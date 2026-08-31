@@ -6,15 +6,23 @@
 
 ### Language
 
-- [Language Surface](Language-Surface)
 - [Modules And Imports](Modules-And-Imports)
+- [Values, Bindings, And Blocks](Values-Bindings-And-Blocks)
 - [Types And Inference](Types-And-Inference)
-- [Control Flow And Patterns](Control-Flow-And-Patterns)
-- [Failure And Propagation](Failure-And-Propagation)
+- [Records, Sums, And Tuples](Records-Sums-And-Tuples)
 - [Functions Generics And Traits](Functions-Generics-And-Traits)
+- [Pattern Language](Pattern-Language)
+- [Control Flow And Patterns](Control-Flow-And-Patterns)
+- [Iteration And Loops](Iteration-And-Loops)
+- [Failure And Propagation](Failure-And-Propagation)
 - [Numbers And Collections](Numbers-And-Collections)
-- [Concurrency Compile Time And Unsafe](Concurrency-Compile-Time-And-Unsafe)
+- [Sets Maps And Sequences](Sets-Maps-And-Sequences)
 - [Standard Library](Standard-Library)
+- [Tasks And Scopes](Tasks-And-Scopes)
+- [Compile-Time Evaluation](Compile-Time-Evaluation)
+- [Typed Macros](Typed-Macros)
+- [References And Unsafe](References-And-Unsafe)
+- [Worked Programs](Worked-Programs)
 
 ### Tools
 

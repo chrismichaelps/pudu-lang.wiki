@@ -15,7 +15,7 @@ surface. The interpreter is the current execution target.
 
 | Declaration | Shape |
 | --- | --- |
-| Constant | `const limit = 10` |
+| Constant | `const LIMIT = 10` |
 | Function | `fn add(a: Int, b: Int) -> Int { a + b }` |
 | Async function | `async fn read() -> Result[Str, Str] { ... }` |
 | Compile-time function | `comptime fn square(n: Int) -> Int { n * n }` |

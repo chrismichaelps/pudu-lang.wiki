@@ -10,31 +10,57 @@ package management, and a stable compatibility promise are not implemented.
 This wiki documents behavior present on the `dev` branch. The versioned engineering specification
 remains in the repository [`wiki/`](https://github.com/chrismichaelps/pudu-lang/tree/dev/wiki).
 
-## Start here
+## Reading the book
 
-| Page | Contents |
-| --- | --- |
-| [Getting Started](Getting-Started) | Build, install, check, run, and open the REPL. |
-| [Reference Index](Reference-Index) | Implemented syntax and support status at a glance. |
-| [Language Surface](Language-Surface) | Declarations, expressions, modules, and entry points. |
-| [Types And Inference](Types-And-Inference) | Built-ins, records, sums, functions, references, and inference boundaries. |
-| [Control Flow And Patterns](Control-Flow-And-Patterns) | `if let`, `let … else`, `while let`, loops, and exhaustive `match`. |
-| [Failure And Propagation](Failure-And-Propagation) | `Result`, `Option`, postfix `?`, panic, and effects. |
-| [Functions Generics And Traits](Functions-Generics-And-Traits) | Functions, defaults, constraints, implementations, and dynamic values. |
-| [Numbers And Collections](Numbers-And-Collections) | Numeric widths, `Decimal`, arrays, maps, sets, and iteration. |
-| [Concurrency Compile Time And Unsafe](Concurrency-Compile-Time-And-Unsafe) | Tasks, scopes, restricted evaluation, macros, and unsafe capabilities. |
-| [Standard Library](Standard-Library) | The 32 shipped `Std` source modules. |
-| [CLI REPL And Documentation](CLI-REPL-And-Documentation) | Compiler commands, interactive work, search, and generated docs. |
-| [Language Server And VS Code](Language-Server-And-VS-Code) | Editor capabilities and installation contract. |
-| [Diagnostics And Formatting](Diagnostics-And-Formatting) | Stable diagnostic families and the canonical formatter. |
-| [Implementation Status](Implementation-Status) | What runs today and what does not. |
+The chapters follow the order in which the language rules depend on one another. New readers
+should begin with [Getting Started](Getting-Started), then continue through Parts I–IV. Experienced
+readers can use the [Reference Index](Reference-Index) as the compact entry point.
+
+### Part I — Programs and values
+
+1. [Getting Started](Getting-Started)
+2. [Modules And Imports](Modules-And-Imports)
+3. [Values, Bindings, And Blocks](Values-Bindings-And-Blocks)
+4. [Types And Inference](Types-And-Inference)
+5. [Records, Sums, And Tuples](Records-Sums-And-Tuples)
+
+### Part II — Computation
+
+6. [Functions, Generics, And Traits](Functions-Generics-And-Traits)
+7. [Pattern Language](Pattern-Language)
+8. [Control Flow And Patterns](Control-Flow-And-Patterns)
+9. [Iteration And Loops](Iteration-And-Loops)
+10. [Failure And Propagation](Failure-And-Propagation)
+
+### Part III — Data
+
+11. [Numbers And Collections](Numbers-And-Collections)
+12. [Sets, Maps, And Sequences](Sets-Maps-And-Sequences)
+13. [Standard Library](Standard-Library)
+
+### Part IV — Execution boundaries
+
+14. [Tasks And Scopes](Tasks-And-Scopes)
+15. [Compile-Time Evaluation](Compile-Time-Evaluation)
+16. [Typed Macros](Typed-Macros)
+17. [References And Unsafe](References-And-Unsafe)
+
+### Part V — Tools and implementation
+
+18. [CLI, REPL, And Documentation](CLI-REPL-And-Documentation)
+19. [Language Server And VS Code](Language-Server-And-VS-Code)
+20. [Diagnostics And Formatting](Diagnostics-And-Formatting)
+21. [Implementation Status](Implementation-Status)
+
+The [Worked Programs](Worked-Programs) appendix collects complete modules checked against the
+current compiler.
 
 ## Design boundary
 
 Pudu uses one compiler pipeline for checking, execution, the REPL, documentation, and editor
-answers. The interpreter is currently the only execution backend. The language is designed toward
-safe ownership and native compilation, but this wiki does not describe planned backend work as
-implemented behavior.
+answers. The interpreter is currently the only execution backend. Each chapter distinguishes a
+language rule from the present implementation boundary; planned native compilation and ownership
+work is not written as completed behavior.
 
 ## Repository
 
