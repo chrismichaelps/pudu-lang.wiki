@@ -9,15 +9,28 @@ caller is allowed to depend on.
 ```pudu
 let queue = ["compile", "test", "publish"]
 let ports = mapOf([("http", 80), ("https", 443)])
-let capabilities = setOf(["read", "write", "read"])
+let capabilities = #{"read", "write", "read"}
 ```
 
 `queue` keeps all three positions. `ports` associates each key with a value. `capabilities`
 contains two distinct members; repeated input does not create repeated membership.
 
-Empty map and set literals need type context because their element types cannot be recovered from
-an empty array alone. The standard modules provide generic constructors when the context belongs
-at the call site.
+A set is written `#{...}`. The literal evaluates **every written member in source order** and
+constructs the set afterwards, so duplicate members collapse only after their expressions have run
+— writing the same expression twice never removes an effect or changes the order in which a failure
+is reported. `setOf` remains available and builds the same value from an array.
+
+```pudu
+let ranks = #{3, 1, 2, 1}      // #{1, 2, 3}
+let none: Set[Str] = #{}
+```
+
+Iteration and rendering are key-ordered, not insertion-ordered, because the value is the same
+ordered set the standard library has always used.
+
+An empty Set literal needs type context because it has no member from which to infer `T`. Maps have
+no dedicated literal; `Map.empty` and `Set.empty` provide generic constructors when the context
+belongs at the call site.
 
 ```pudu
 import Std.Map as Map
@@ -26,6 +39,27 @@ import Std.Set as Set
 let names: Set[Str] = Set.empty()
 let counts: Map[Str, Int] = Map.empty()
 ```
+
+## Membership is an operator
+
+`candidate in container` answers whether a set contains a value. It occupies comparison precedence,
+so it groups the way `==` does and does not need parentheses in a condition.
+
+```pudu
+import Std.Set as Set
+
+if "publish" in granted { deploy() }
+
+let unknown = Set.filter(&names, fn(name: Str) -> Bool => !(name in known))
+```
+
+The candidate is evaluated before the container, and the operator performs one lookup in the
+ordered set. It does not iterate, and it does not call user code.
+
+`in` is deliberately **set-only** for now. Extending it to strings, arrays, maps, ranges, and
+program types raises questions about borrowing and about cost that are better settled together than
+one container at a time; until they are, `Str.contains`, `Array.contains`, and
+`Std.Map.containsKey` say the same thing without pretending to a general protocol.
 
 ## Sets state predicates directly
 
@@ -83,15 +117,16 @@ consumer reaches.
 
 ## Present performance model
 
-The shipped set and map values are interpreter data structures. Recent set operations avoid
-avoidable source-level scans—for example, `any` stops at the first match and `isEmpty` does not
-count every element. A set does not yet carry its own count, so `size` is not the constant-time
-operation expected from a future purpose-built representation. The implementation status is
-documented here so programs do not mistake an interface guarantee for a current complexity
-guarantee.
+The interpreter stores built-in maps and sets in balanced trees ordered by the runtime's value
+comparison. `size` reads the structure's stored count, `contains` and keyed lookup descend the tree,
+and iteration yields ascending key order. Standard-library modules written in Pudu may still build
+larger operations from these primitives, so complexity claims belong to the named operation rather
+than to the word “collection” in general.
 
 ## Related
 
 - [Numbers And Collections](Numbers-And-Collections)
 - [Iteration And Loops](Iteration-And-Loops)
+- [Keyed Structures](Keyed-Structures)
+- [Trees And Hierarchies](Trees-And-Hierarchies)
 - [Standard Library](Standard-Library)
