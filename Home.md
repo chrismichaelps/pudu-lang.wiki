@@ -36,21 +36,24 @@ readers can use the [Reference Index](Reference-Index) as the compact entry poin
 
 11. [Numbers And Collections](Numbers-And-Collections)
 12. [Sets, Maps, And Sequences](Sets-Maps-And-Sequences)
-13. [Standard Library](Standard-Library)
+13. [Keyed Structures](Keyed-Structures)
+14. [Trees And Hierarchies](Trees-And-Hierarchies)
+15. [Standard Library](Standard-Library)
+16. [Output, Formatting, And Testing](Output-Formatting-And-Testing)
 
 ### Part IV — Execution boundaries
 
-14. [Tasks And Scopes](Tasks-And-Scopes)
-15. [Compile-Time Evaluation](Compile-Time-Evaluation)
-16. [Typed Macros](Typed-Macros)
-17. [References And Unsafe](References-And-Unsafe)
+17. [Tasks And Scopes](Tasks-And-Scopes)
+18. [Compile-Time Evaluation](Compile-Time-Evaluation)
+19. [Typed Macros](Typed-Macros)
+20. [References And Unsafe](References-And-Unsafe)
 
 ### Part V — Tools and implementation
 
-18. [CLI, REPL, And Documentation](CLI-REPL-And-Documentation)
-19. [Language Server And VS Code](Language-Server-And-VS-Code)
-20. [Diagnostics And Formatting](Diagnostics-And-Formatting)
-21. [Implementation Status](Implementation-Status)
+21. [CLI, REPL, And Documentation](CLI-REPL-And-Documentation)
+22. [Language Server And VS Code](Language-Server-And-VS-Code)
+23. [Diagnostics And Formatting](Diagnostics-And-Formatting)
+24. [Implementation Status](Implementation-Status)
 
 The [Worked Programs](Worked-Programs) appendix collects complete modules checked against the
 current compiler.

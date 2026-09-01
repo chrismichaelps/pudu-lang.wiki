@@ -28,6 +28,8 @@ the current compiler and exercised by repository tests or fixtures.
 | Area | Status |
 | --- | --- |
 | Records, sums, aliases, tuples, generics | Implemented |
+| Parameters of higher kind (`F[_]`, `F[_, _]`) | Implemented; arity declared, never inferred |
+| Ordered `Set` literals `#{...}` and Set-only `in` | Implemented |
 | Traits, defaults, orphan rule, exact duplicate-head rejection | Implemented; general overlap detection absent |
 | `dynamic Trait` interpreter dispatch | Implemented |
 | `if let`, `let … else`, `while let`, exhaustive `match` | Implemented; binder-carrying pattern alternatives are defective |
@@ -46,11 +48,22 @@ undefined at run time. [Pattern Language](Pattern-Language) records the exact bo
 
 ## Standard library
 
-The shipped library contains 32 Pudu source modules. It includes collections, numeric traits,
-exact decimals, parser combinators, JSON, HTTP data/message handling, URL, files/environment,
-processes, time, crypto, and deterministic random generation.
+The shipped library contains 46 Pudu source modules and 1291 exported declarations. It includes
+collections, eight keyed structures beyond `Std.Map`, trees, numeric traits, exact decimals, parser
+combinators, JSON, HTTP data/message handling, URL, files/environment, processes, time, crypto,
+deterministic random generation, output and formatting as values, and a test framework with
+property-based generation and shrinking.
 
-Streaming file/network APIs, an HTTP transport/server, a database layer, package ecosystem, and
+Not implemented, with reasons recorded in the repository's `architecture/STDLIB`:
+
+| Missing | Why |
+| --- | --- |
+| `Std.HashMap` | No `Hash` trait. Adding one is a language decision belonging beside `Eq` and `Ord`. |
+| `Std.Channel`, `Std.Concurrent`, `Std.Sync` | No threads. |
+| `Std.Net`, `Std.Tls`, `Std.Db`, `Std.Http.Server` | No socket primitives. |
+| `Std.Bytes`, `Std.Csv`, `Std.Toml`, `Std.Uuid`, `Std.Path`, `Std.Bench`, `Std.Time.Format` | Buildable in Pudu today; not yet written. |
+
+Streaming file/network APIs, an HTTP transport/server, a database layer, a package ecosystem, and
 multi-gigabyte input support are not implemented.
 
 ## Performance boundary
@@ -69,5 +82,8 @@ are recorded in the repository ADRs and semantic revision ledger.
 
 - [Reference Index](Reference-Index)
 - [Standard Library](Standard-Library)
+- [Keyed Structures](Keyed-Structures)
+- [Trees And Hierarchies](Trees-And-Hierarchies)
+- [Output Formatting And Testing](Output-Formatting-And-Testing)
 - [Pattern Language](Pattern-Language)
 - [Repository semantic system](https://github.com/chrismichaelps/pudu-lang/blob/dev/wiki/architecture/SEMANTICS.md)

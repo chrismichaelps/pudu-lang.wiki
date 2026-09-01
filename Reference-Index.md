@@ -20,6 +20,7 @@ Pudu evaluator. Native output is not implemented.
 | Record | `type Point = { x: Int, y: Int }` | Check and interpreter | [Records Sums And Tuples](Records-Sums-And-Tuples) |
 | Sum type | `type Shape = Circle(Int) | Empty` | Check and interpreter | [Records Sums And Tuples](Records-Sums-And-Tuples) |
 | Generic declaration | `type Box[T] = { value: T }` | Check and interpreter | [Functions Generics And Traits](Functions-Generics-And-Traits) |
+| Parameter of higher kind | `trait Mappable[F[_]]` | Check and interpreter | [Functions Generics And Traits](Functions-Generics-And-Traits) |
 | Trait and implementation | `impl Show for Item` | Check and interpreter | [Functions Generics And Traits](Functions-Generics-And-Traits) |
 | Dynamic trait value | `dynamic Trait` | Check and interpreter | [Functions Generics And Traits](Functions-Generics-And-Traits) |
 | Match | `match value { case ... }` | Exhaustiveness check and interpreter | [Pattern Language](Pattern-Language) |
@@ -27,11 +28,18 @@ Pudu evaluator. Native output is not implemented.
 | Pattern loop | `while let Some(x) = next()` | Check and interpreter | [Iteration And Loops](Iteration-And-Loops) |
 | Failure propagation | `operation()?` | `Result` and `Option` | [Failure And Propagation](Failure-And-Propagation) |
 | Iteration | `for item in value` | Built-ins and `Std.Iter.Sequence` | [Iteration And Loops](Iteration-And-Loops) |
+| Set literal | `#{1, 2, 3}` | Check and interpreter | [Sets Maps And Sequences](Sets-Maps-And-Sequences) |
+| Set membership | `value in members` | Check and interpreter | [Sets Maps And Sequences](Sets-Maps-And-Sequences) |
+| Purpose-specific map | `SortedMap.SortedMap[K, V]` | Standard library and interpreter | [Keyed Structures](Keyed-Structures) |
+| Recursive tree | `Tree.Tree[T]` | Standard library and interpreter | [Trees And Hierarchies](Trees-And-Hierarchies) |
 | Exact decimal | `1.50d` | Check and interpreter | [Numbers And Collections](Numbers-And-Collections) |
 | Compile-time function | `comptime fn` | Restricted evaluator | [Compile-Time Evaluation](Compile-Time-Evaluation) |
 | Typed macro | `macro name(x: expr)` | Hygienic expansion | [Typed Macros](Typed-Macros) |
 | Unsafe capability region | `unsafe(raw) { ... }` | Capability checking; FFI syntax incomplete | [References And Unsafe](References-And-Unsafe) |
 | Formatter | `pudu fmt --check` | Implemented | [Diagnostics And Formatting](Diagnostics-And-Formatting) |
+| Output configuration | `Out.Printer` | Standard library and interpreter | [Output Formatting And Testing](Output-Formatting-And-Testing) |
+| Value formatting | `Fmt.Spec` | Standard library and interpreter | [Output Formatting And Testing](Output-Formatting-And-Testing) |
+| Test suite | `Test.Suite` | Standard library and interpreter | [Output Formatting And Testing](Output-Formatting-And-Testing) |
 | Language server | `pudu lsp` | Implemented narrow LSP | [Language Server And VS Code](Language-Server-And-VS-Code) |
 | Native backend | — | Not implemented | [Implementation Status](Implementation-Status) |
 | Package manager | — | Not implemented | [Implementation Status](Implementation-Status) |
