@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/chrismichaelps/pudu-lang/dev/public/pudu-lang-short.png" alt="Pudu" width="120">
+</p>
+
 # Pattern Language
 
 A pattern asks whether a value has a particular shape and, on success, assigns names to selected

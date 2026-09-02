@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/chrismichaelps/pudu-lang/dev/public/pudu-lang-short.png" alt="Pudu" width="120">
+</p>
+
 # Implementation Status
 
 Status: pre-release compiler `0.1.0.0`; semantic draft `0.4.0-draft` in the versioned vault.

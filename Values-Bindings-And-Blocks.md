@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/chrismichaelps/pudu-lang/dev/public/pudu-lang-short.png" alt="Pudu" width="120">
+</p>
+
 # Values, Bindings, And Blocks
 
 Pudu distinguishes the name of a value from a place whose value may change. `let` introduces the
